@@ -1,0 +1,14 @@
+# FlyClaim India unlock Worker. Owner setup:
+#   wrangler kv namespace create UNLOCK_CODES   -> paste the id below
+#   wrangler secret put RAZORPAY_WEBHOOK_SECRET
+#   wrangler secret put ADMIN_TOKEN
+#   wrangler deploy
+# Never commit real secret values to this file.
+name = "flyclaim-india-unlock"
+main = "razorpay_unlock.js"
+compatibility_date = "2026-01-01"
+workers_dev = true
+
+[[kv_namespaces]]
+binding = "UNLOCK_CODES"
+id = "YOUR_KV_NAMESPACE_ID"
