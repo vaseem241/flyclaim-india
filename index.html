@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FlyClaim India — DGCA Flight Delay, Cancellation &amp; Refund Checker (2026)</title>
+<meta name="description" content="Check flight delay, cancellation, denied boarding and refund rights under India's 2026 DGCA rules and EU/UK 261. Generate escalation letters free, in your browser." />
+<link rel="canonical" href="https://vaseem241.github.io/flyclaim-india/" />
+<link rel="stylesheet" href="styles.css" />
+<script defer src="data/rules.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="hero"><div class="container">
+<div class="badge">Updated for DGCA 2026 rules (48-hour look-in, medical refunds, e-Jagriti)</div>
+<h1>Claim what airlines owe you — in 60 seconds</h1>
+<p class="subtitle">Check your rights under India's DGCA passenger rules and EU/UK 261, calculate refund deadlines, and generate ready-to-send escalation letters. Everything runs locally in your browser — your PNR is never uploaded.</p>
+<div class="trust-row"><span>No login</span><span>DGCA Part II Rev. 3 (Mar 2026) &amp; Part IV Rev. 4</span><span>Domestic + EU/UK routing</span></div>
+</div></header>
+
+<main class="container main-grid">
+<section class="card" id="checker">
+<h2>1. Flight disruption checker</h2>
+<form id="claimForm">
+<div class="form-row">
+<div class="field"><label for="flightType">Route type</label>
+<select id="flightType" required>
+<option value="domestic">Domestic India (e.g. DEL to BLR)</option>
+<option value="intl_eu_uk">International touching EU / UK</option>
+<option value="intl_other">Other international (to/from India)</option>
+</select></div>
+<div class="field"><label for="airline">Airline</label><select id="airline" required></select></div>
+</div>
+<div class="form-row">
+<div class="field"><label for="issueType">What happened?</label>
+<select id="issueType" required>
+<option value="delay">Flight delayed</option>
+<option value="cancellation">Flight cancelled by airline</option>
+<option value="denied_boarding">Denied boarding (overbooked)</option>
+<option value="late_refund">Refund delayed / forced credit shell</option>
+<option value="lookin_48h">48-hour free cancel / 24-hour name error</option>
+<option value="medical_emergency">Medical emergency / hospitalisation</option>
+</select></div>
+<div class="field"><label for="blockTime">Scheduled flight duration (block time)</label>
+<select id="blockTime">
+<option value="up_to_1h">Up to 1 hour</option>
+<option value="1_to_2h">1 to 2 hours</option>
+<option value="2_to_2p5h" selected>2 to 2.5 hours</option>
+<option value="2p5_to_5h">2.5 to 5 hours</option>
+<option value="over_5h">More than 5 hours</option>
+</select></div>
+</div>
+
+<div id="delayFields" class="conditional-group"><div class="form-row">
+<div class="field"><label for="delayHours">Delay duration (hours)</label>
+<input type="number" id="delayHours" min="0" max="72" step="0.5" value="4" /></div>
+<div class="field"><label for="overnight">Scheduled departure 20:00–03:00?</label>
+<select id="overnight"><option value="no">No</option><option value="yes">Yes (8 PM to 3 AM)</option></select></div>
+</div></div>
+
+<div id="cancelFields" class="conditional-group hidden"><div class="form-row">
+<div class="field"><label for="cancelNotice">Notice given by airline</label>
+<select id="cancelNotice">
+<option value="lt24h">Less than 24 hours (or missed connection)</option>
+<option value="24h_2w">24 hours to 2 weeks</option>
+<option value="gt2w">More than 2 weeks</option>
+</select></div>
+<div class="field"><label for="forceMajeure">Weather / fog / ATC / security?</label>
+<select id="forceMajeure">
+<option value="no">No / airline operational issue</option>
+<option value="yes">Yes (extraordinary circumstance)</option>
+<option value="unsure">Not sure / airline did not specify</option>
+</select></div>
+</div></div>
+
+<div id="deniedFields" class="conditional-group hidden">
+<div class="field"><label for="altFlightWait">Alternate flight offered</label>
+<select id="altFlightWait">
+<option value="within1h">Within 1 hour of original departure</option>
+<option value="within24h">Within 24 hours</option>
+<option value="after24h">After 24 hours / I declined the alternate</option>
+</select></div></div>
+
+<div id="refundFields" class="conditional-group hidden"><div class="form-row">
+<div class="field"><label for="bookingChannel">Payment &amp; booking channel</label>
+<select id="bookingChannel">
+<option value="card_direct">Credit card (airline website)</option>
+<option value="agent_ota">Travel agent / OTA (MakeMyTrip, Cleartrip etc.)</option>
+<option value="cash_office">Cash at airline office</option>
+</select></div>
+<div class="field"><label for="cancelDate">Cancellation / refund-choice date</label>
+<input type="date" id="cancelDate" /></div>
+</div></div>
+
+<div id="lookinFields" class="conditional-group hidden">
+<div class="field"><label for="daysBeforeDep">Departure distance when booked (direct website)</label>
+<select id="daysBeforeDep">
+<option value="eligible">7+ days (domestic) / 15+ days (international)</option>
+<option value="too_close">Under 7 days (domestic) / under 15 days (international)</option>
+</select></div></div>
+
+<div id="medicalFields" class="conditional-group hidden">
+<p class="hint-note">Applies when the passenger or a family member on the same PNR is hospitalised during the travel period (DGCA Part II Rev. 3). Keep hospital admission/discharge documents ready.</p>
+</div>
+
+<hr class="divider" />
+<h3>2. Passenger &amp; ticket details (optional — for the letter)</h3>
+<div class="form-row">
+<div class="field"><label for="paxName">Full name</label><input type="text" id="paxName" placeholder="e.g. Arjun Mehta" /></div>
+<div class="field"><label for="pnr">PNR / booking ref</label><input type="text" id="pnr" placeholder="e.g. AB12CD" maxlength="10" /></div>
+</div>
+<div class="form-row">
+<div class="field"><label for="flightNum">Flight number</label><input type="text" id="flightNum" placeholder="e.g. 6E 204" /></div>
+<div class="field"><label for="route">Route (from to to)</label><input type="text" id="route" placeholder="e.g. DEL to BLR" /></div>
+</div>
+<div class="form-row">
+<div class="field"><label for="flightDate">Travel date</label><input type="date" id="flightDate" /></div>
+<div class="field"><label for="basicFare">One-way basic fare + fuel (Rs.)</label><input type="number" id="basicFare" placeholder="e.g. 5200" min="0" /></div>
+</div>
+<div class="form-row">
+<div class="field"><label for="caseId">Existing case ID (for escalation)</label><input type="text" id="caseId" placeholder="e.g. REQ-987654" /></div>
+<div class="field"><label for="paxEmail">Your email (for signature)</label><input type="email" id="paxEmail" placeholder="you@example.com" /></div>
+</div>
+<button type="submit" class="btn btn-primary btn-block">Check my rights &amp; generate claim kit</button>
+</form>
+</section>
+
+<section class="card" id="resultSection">
+<div id="emptyState" class="empty-state">
+<h2>Your entitlement report</h2>
+<p>Submit your disruption details to get:</p>
+<ul>
+<li>Meals, hotel, refund or cash-compensation rules matching your block time</li>
+<li>Refund deadline calculator + one-click .ics calendar reminder</li>
+<li>EU/UK 261 check with the direction/carrier caveat (up to EUR600 EU / GBP520 UK where eligible)</li>
+<li>Escalation ladder: airline care, nodal officer, appellate authority, AirSewa, e-Jagriti</li>
+<li>Instant email draft + downloadable letter</li>
+</ul>
+</div>
+<div id="resultContent" class="hidden">
+<div class="status-banner" id="statusBanner"><span id="statusTitle"></span><strong id="statusValue"></strong></div>
+<div class="entitlement-details" id="entitlementDetails"></div>
+<div id="icsWrap" class="hidden"><button type="button" id="downloadIcsBtn" class="btn btn-outline">Add refund deadline to calendar (.ics)</button></div>
+
+<div id="euBox" class="affiliate-box hidden">
+<h3>EU / UK 261 check: up to EUR600 (EU) / GBP520 (UK) where eligible</h3>
+<p id="euCaveatText"></p>
+<a id="euAffiliateLink" href="#" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-accent hidden">Check EU/UK eligibility on AirHelp</a>
+<p class="fine-print" id="euAffiliateNote">Affiliate disclosure: if an AirHelp link is shown here, we may earn a commission on approved claims at no extra cost to you. You can also claim directly from the airline for free.</p>
+</div>
+
+<div class="ladder-box"><h3>Escalation ladder (official pages)</h3>
+<div id="contactsList" class="contacts-grid"></div>
+<p class="fine-print">Airline nodal/appellate officer details change; always confirm the current officer and email on the airline's official grievance page before sending.</p>
+</div>
+
+<div class="email-box">
+<div class="email-header"><h3>Auto-generated complaint letter</h3>
+<div class="stage-toggle">
+<button type="button" class="pill active" data-stage="l1">Step 1: Airline</button>
+<button type="button" class="pill" data-stage="l2">Step 2: Nodal</button>
+<button type="button" class="pill" data-stage="l3">Step 3: Appellate</button>
+</div></div>
+<label class="small-label">Send via: <span id="emailTo"></span></label>
+<label class="small-label">Subject: <span id="emailSubject"></span></label>
+<textarea id="emailBody" rows="12" readonly></textarea>
+<div class="action-row">
+<button type="button" id="copyEmailBtn" class="btn btn-secondary">Copy letter</button>
+<button type="button" id="downloadLetterBtn" class="btn btn-primary">Download letter (.txt)</button>
+<button type="button" id="printLetterBtn" class="btn btn-outline">Print / save as PDF</button>
+</div>
+</div>
+
+<div class="pro-box" id="proBox">
+<h3>Complete escalation packet (Rs.99)</h3>
+<p>Level 1–3 letters, AirSewa summary, DGCA citations, e-Jagriti pre-litigation notice draft and evidence checklist in one packet.</p>
+<div class="pro-actions">
+<a id="razorpayBtn" href="#" target="_blank" rel="noopener" class="btn btn-accent hidden">Pay Rs.99 via Razorpay UPI/card</a>
+<span id="proNotLive" class="fine-print">Paid packet not live yet — the free letter above covers the same escalation steps.</span>
+</div>
+<div class="unlock-row hidden" id="unlockRow">
+<input type="text" id="unlockCode" placeholder="Enter unlock code (FLY-XXXXXX)" />
+<button type="button" id="unlockBtn" class="btn btn-secondary">Unlock full packet</button>
+</div>
+<p id="unlockMsg" class="fine-print"></p>
+</div>
+
+<div class="partner-strip hidden" id="partnerStrip">
+<strong>Flying again soon?</strong> Compare travel insurance and cards with flight-delay benefits.
+<a id="insuranceAffiliateLink" href="#" target="_blank" rel="sponsored noopener noreferrer">Compare delay-cover options</a>
+</div>
+</div>
+</section>
+</main>
+
+<section class="container seo-directory">
+<h2>Flight rights &amp; refund guides (2026)</h2>
+<div class="links-grid" id="guideLinks"></div>
+</section>
+
+<footer class="footer"><div class="container">
+<p><strong>Disclaimer:</strong> FlyClaim India is an independent self-help utility, not affiliated with DGCA, MoCA, AirSewa or any airline. Rules summarised from DGCA CAR Section 3, Series M, Part IV (Rev. 4, effective 15 Feb 2023) and Part II (Rev. 3, effective 26 Mar 2026). Informational only, not legal advice. Verify current officer details on the airline's official website before sending.</p>
+<p>Official redressal: <a href="https://airsewa.gov.in" target="_blank" rel="noopener">AirSewa</a> ·
+<a href="https://consumerhelpline.gov.in" target="_blank" rel="noopener">NCH 1915</a> ·
+<a href="https://e-jagriti.gov.in" target="_blank" rel="noopener">e-Jagriti</a> ·
+<a href="privacy.html">Privacy &amp; disclosure</a></p>
+</div></footer>
+</body>
+</html>
