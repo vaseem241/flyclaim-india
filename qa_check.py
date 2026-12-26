@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""QA validator for FlyClaim India. Non-strict: placeholders are warnings.
+"""QA validator for FlyClaim. Non-strict: placeholders are warnings.
 --strict: fails while YOUR_* placeholders remain. Exit 0 = pass."""
 import argparse
 import json

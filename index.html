@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FlyClaim India — DGCA Flight Delay, Cancellation &amp; Refund Checker (2026)</title>
+<title>FlyClaim — DGCA Flight Delay, Cancellation &amp; Refund Checker (2026)</title>
 <meta name="description" content="Check flight delay, cancellation, denied boarding and refund rights under India's 2026 DGCA rules and EU/UK 261. Generate escalation letters free, in your browser." />
 <link rel="canonical" href="https://vaseem241.github.io/flyclaim-india/" />
 <link rel="stylesheet" href="styles.css" />
+<script defer src="analytics.js"></script>
 <script defer src="data/rules.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
 <header class="hero"><div class="container">
 <div class="badge">Updated for DGCA 2026 rules (48-hour look-in, medical refunds, e-Jagriti)</div>
-<h1>Claim what airlines owe you — in 60 seconds</h1>
-<p class="subtitle">Check your rights under India's DGCA passenger rules and EU/UK 261, calculate refund deadlines, and generate ready-to-send escalation letters. Everything runs locally in your browser — your PNR is never uploaded.</p>
+<h1>Check what DGCA rules may give you — in about a minute</h1>
+<p class="subtitle">Check your rights under India's DGCA passenger rules and EU/UK 261, calculate refund deadlines, and generate ready-to-send escalation letters. The checker and letter generator run in your browser — details you type (name, PNR, email) are not sent to us or to analytics. With your consent, we use Google Analytics to count visits and see which guides are used.</p>
 <div class="trust-row"><span>No login</span><span>DGCA Part II Rev. 3 (Mar 2026) &amp; Part IV Rev. 4</span><span>Domestic + EU/UK routing</span></div>
 </div></header>
 
@@ -140,13 +141,14 @@
 <div id="resultContent" class="hidden">
 <div class="status-banner" id="statusBanner"><span id="statusTitle"></span><strong id="statusValue"></strong></div>
 <div class="entitlement-details" id="entitlementDetails"></div>
+<div class="action-row"><a id="whatsappShare" class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/?text=Flight%20delayed%20or%20cancelled%3F%20Check%20your%20DGCA%20refund%2C%20hotel%20and%20compensation%20rights%20free%3A%20https%3A%2F%2Fvaseem241.github.io%2Fflyclaim-india%2F">Share on WhatsApp</a></div>
 <div id="icsWrap" class="hidden"><button type="button" id="downloadIcsBtn" class="btn btn-outline">Add refund deadline to calendar (.ics)</button></div>
 
 <div id="euBox" class="affiliate-box hidden">
 <h3>EU / UK 261 check: up to EUR600 (EU) / GBP520 (UK) where eligible</h3>
 <p id="euCaveatText"></p>
 <a id="euAffiliateLink" href="#" target="_blank" rel="sponsored noopener noreferrer" class="btn btn-accent hidden">Check EU/UK eligibility on AirHelp</a>
-<p class="fine-print" id="euAffiliateNote">Affiliate disclosure: if an AirHelp link is shown here, we may earn a commission on approved claims at no extra cost to you. You can also claim directly from the airline for free.</p>
+<p class="fine-print" id="euAffiliateNote"><strong>Affiliate link:</strong> if you claim via AirHelp through this link, we may earn a commission at no extra cost to you. Claiming directly from the airline is free.</p>
 </div>
 
 <div class="ladder-box"><h3>Escalation ladder (official pages)</h3>
@@ -173,7 +175,7 @@
 
 <div class="pro-box" id="proBox">
 <h3>Complete escalation packet (Rs.99)</h3>
-<p>Level 1–3 letters, AirSewa summary, DGCA citations, e-Jagriti pre-litigation notice draft and evidence checklist in one packet.</p>
+<p>Level 1–3 letters generated from your details, DGCA rule citations, and an evidence checklist in one downloadable file. The free letter above covers the same escalation steps; the packet saves time. It does not guarantee any refund or compensation, and we do not file claims for you.</p>
 <div class="pro-actions">
 <a id="razorpayBtn" href="#" target="_blank" rel="noopener" class="btn btn-accent hidden">Pay Rs.99 via Razorpay UPI/card</a>
 <span id="proNotLive" class="fine-print">Paid packet not live yet — the free letter above covers the same escalation steps.</span>
@@ -186,7 +188,7 @@
 </div>
 
 <div class="partner-strip hidden" id="partnerStrip">
-<strong>Flying again soon?</strong> Compare travel insurance and cards with flight-delay benefits.
+<strong>Advertisement:</strong> third-party travel-insurance comparison. We are not an insurer, broker or financial adviser; check policy wording, exclusions and the seller's IRDAI registration before buying.
 <a id="insuranceAffiliateLink" href="#" target="_blank" rel="sponsored noopener noreferrer">Compare delay-cover options</a>
 </div>
 </div>
@@ -199,7 +201,7 @@
 </section>
 
 <footer class="footer"><div class="container">
-<p><strong>Disclaimer:</strong> FlyClaim India is an independent self-help utility, not affiliated with DGCA, MoCA, AirSewa or any airline. Rules summarised from DGCA CAR Section 3, Series M, Part IV (Rev. 4, effective 15 Feb 2023) and Part II (Rev. 3, effective 26 Mar 2026). Informational only, not legal advice. Verify current officer details on the airline's official website before sending.</p>
+<p><strong>Disclaimer:</strong> FlyClaim is an independent self-help utility, not affiliated with DGCA, MoCA, AirSewa or any airline. Rules summarised from DGCA CAR Section 3, Series M, Part IV (Rev. 4, effective 15 Feb 2023) and Part II (Rev. 3, effective 26 Mar 2026). Informational only, not legal advice. Verify current officer details on the airline's official website before sending.</p>
 <p>Official redressal: <a href="https://airsewa.gov.in" target="_blank" rel="noopener">AirSewa</a> ·
 <a href="https://consumerhelpline.gov.in" target="_blank" rel="noopener">NCH 1915</a> ·
 <a href="https://e-jagriti.gov.in" target="_blank" rel="noopener">e-Jagriti</a> ·

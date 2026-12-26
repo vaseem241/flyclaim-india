@@ -1,4 +1,4 @@
-# FlyClaim India — 30-Day Organic Launch Pack (Draft)
+# FlyClaim — 30-Day Organic Launch Pack (Draft)
 
 **Site:** https://vaseem241.github.io/flyclaim-india/  
 **Owner / poster:** Vaseem  
@@ -57,11 +57,11 @@ Each reply is **under 240 characters** (character count noted, counted including
 > Delhi fog + missed connection? Ask airline to rebook on next available flight and note agent name/time. DGCA delay rules still apply for meals/hotel based on total wait.
 
 ### Reply 10 — Escalation ladder (170 characters)
-> If airline isn't resolving it: escalate to nodal officer, then AirSewa, then e-Jagriti (Rs0 fee up to Rs5 lakh claim). Keep PNR, tickets, bills and replies in one folder.
+> If airline isn't resolving it: escalate to nodal officer, then AirSewa, then e-Jagriti (₹0 court fee where amount paid is up to ₹5 lakh). Keep PNR, tickets, bills and replies in one folder.
 
 **Posting notes for X:**
 - Personalise the first line to the person's flight/city if they shared it; do not assume details they didn't share.
-- If they ask "source?", then share the relevant FlyClaim India guide page (not just the homepage): https://vaseem241.github.io/flyclaim-india/
+- If they ask "source?", then share the relevant FlyClaim guide page (not just the homepage): https://vaseem241.github.io/flyclaim-india/
 - Do not reply to every fog post. A few genuinely helpful replies per day beat volume.
 
 ---
@@ -77,7 +77,7 @@ On-screen text suggestions in [brackets]. Keep captions on. Speak plainly; avoid
   - [On-screen: 48-hour free cancellation? Eff. Mar 2026]
 - **Value 3–20s:** "DGCA's updated refund rules bring a 48-hour look-in window after booking for free cancellation or amendment, subject to conditions — like how close departure is and the fare type. It doesn't mean every ticket is fully refundable anytime. Check the exact conditions on your booking before you cancel, and screenshot the fare rules."
   - [On-screen: 48h window ≠ anytime refund / Check conditions]
-- **CTA 20–30s:** "Save this before your next booking. I break down the conditions in simple language on FlyClaim India — link in bio. Follow for one passenger right per day."
+- **CTA 20–30s:** "Save this before your next booking. I break down the conditions in simple language on FlyClaim — link in bio. Follow for one passenger right per day."
   - [On-screen: Save this • Link in bio]
 
 ### Script (b) — 20:00–03:00 overnight hotel rule
@@ -86,7 +86,7 @@ On-screen text suggestions in [brackets]. Keep captions on. Speak plainly; avoid
   - [On-screen: Overnight delay = hotel?]
 - **Value 3–20s:** "DGCA rule: hotel accommodation if your flight is delayed 24 hours or more, OR delayed 6 hours or more overnight between 8 pm and 3 am. That's 20:00 to 03:00. Ask at the desk, and if they refuse, ask for the reason in writing and keep your bills."
   - [On-screen: 24h+ OR 6h+ (20:00–03:00) = hotel]
-- **CTA 20–30s:** "Share this with someone flying this fog season. Full delay checklist is on FlyClaim India — link in bio."
+- **CTA 20–30s:** "Share this with someone flying this fog season. Full delay checklist is on FlyClaim — link in bio."
   - [On-screen: Share • Link in bio]
 
 ### Script (c) — Credit shell trap + 14 working days OTA rule
@@ -95,25 +95,25 @@ On-screen text suggestions in [brackets]. Keep captions on. Speak plainly; avoid
   - [On-screen: Credit shell ≠ forced]
 - **Value 3–20s:** "A credit shell is your choice, not something to be forced into. Card refunds should come in 7 calendar days. Booked through an OTA like a travel app? Refund timeline is 14 working days, and the airline is responsible for ensuring it — don't let airline and OTA bounce you between each other."
   - [On-screen: Card: 7 days / OTA: 14 working days / Airline responsible]
-- **CTA 20–30s:** "Comment 'refund' and I'll point you to the step-by-step. Guide is on FlyClaim India — link in bio. Save this."
+- **CTA 20–30s:** "Comment 'refund' and I'll point you to the step-by-step. Guide is on FlyClaim — link in bio. Save this."
   - [On-screen: Save this • Link in bio]
 
-### Script (d) — DEL–LHR EU261 up to EUR 600, WITH direction/carrier caveat
+### Script (d) — DEL–LHR UK261 up to GBP 520, WITH direction/carrier caveat
 
-- **Hook 0–3s:** "Delhi to London delay — EUR 600 compensation? Careful: direction matters."
-  - [On-screen: EUR 600? Direction matters]
-- **Value 3–20s:** "EU261 / UK261 can pay up to EUR 600 for long delays or cancellations, but coverage depends on direction and carrier. India to EU/UK on an Indian carrier is generally NOT covered. EU/UK to India is generally covered, including on Indian carriers departing the EU/UK. Always check your exact route, carrier, and delay length before claiming."
+- **Hook 0–3s:** "Delhi to London delay — up to £520 compensation? Careful: direction matters."
+  - [On-screen: Up to £520? Direction matters]
+- **Value 3–20s:** "UK261 can pay up to £520 for long delays or cancellations on covered routes (EU261 up to €600), but coverage depends on direction and carrier. India to EU/UK on an Indian carrier is generally NOT covered. EU/UK to India is generally covered, including on Indian carriers departing the EU/UK. Always check your exact route, carrier, and delay length before claiming."
   - [On-screen: India→EU Indian carrier: generally NOT covered / EU/UK→India: generally covered]
-- **CTA 20–30s:** "Don't pay anyone before checking eligibility. I explain the direction rule on FlyClaim India — link in bio."
+- **CTA 20–30s:** "Don't pay anyone before checking eligibility. I explain the direction rule on FlyClaim — link in bio."
   - [On-screen: Check eligibility first • Link in bio]
 
 ### Script (e) — Nodal officer to AirSewa & e-Jagriti, Rs 0 fee where amount paid is up to Rs 5 lakh
 
 - **Hook 0–3s:** "Airline ignoring your complaint? There's a ladder — and the last step can cost Rs 0."
   - [On-screen: Complaint ignored?]
-- **Value 3–20s:** "Step one: airline customer care. Step two: the airline's nodal officer. Step three: AirSewa, the government portal. Still unresolved? Consumer commission via e-Jagriti — filing fee is Rs 0 for claims up to Rs 5 lakh. Keep PNR, tickets, bills, and every reply in one folder."
-  - [On-screen: Care → Nodal officer → AirSewa → e-Jagriti (Rs0 up to Rs5 lakh)]
-- **CTA 20–30s:** "Save this ladder for your next trip. Templates and steps are on FlyClaim India — link in bio."
+- **Value 3–20s:** "Step one: airline customer care. Step two: the airline's nodal officer. Step three: AirSewa, the government portal. Still unresolved? Consumer commission via e-Jagriti — court fee is ₹0 where the amount paid is up to ₹5 lakh. Keep PNR, tickets, bills, and every reply in one folder."
+  - [On-screen: Care → Nodal officer → AirSewa → e-Jagriti (Rs0 where amount paid is up to ₹5 lakh)]
+- **CTA 20–30s:** "Save this ladder for your next trip. Templates and steps are on FlyClaim — link in bio."
   - [On-screen: Save the ladder • Link in bio]
 
 **Production notes:**
@@ -135,7 +135,7 @@ High-trust, clean ownership disclosure, no hard sell. **Check subreddit rules be
 
 Hi everyone — posting this because fog season threads keep mixing up EU rules with Indian domestic rules.
 
-**Disclosure up front:** I'm building a small free site, FlyClaim India, that explains DGCA passenger rights in plain language. This post is the full summary; you don't need to visit anything to use it.
+**Disclosure up front:** I'm building a small free site, FlyClaim, that explains DGCA passenger rights in plain language. This post is the full summary; you don't need to visit anything to use it.
 
 For **domestic** flights in India:
 
@@ -148,7 +148,7 @@ For **domestic** flights in India:
 
 Practical tip: screenshot delay SMS/emails, keep boarding pass + PNR, note agent name/time at the desk, and keep food/hotel bills if you pay yourself.
 
-Escalation if stuck: airline care → nodal officer → AirSewa → e-Jagriti (Rs 0 fee where amount paid is up to Rs 5 lakh claim).
+Escalation if stuck: airline care → nodal officer → AirSewa → e-Jagriti (₹0 court fee where amount paid is up to ₹5 lakh).
 
 Happy to answer questions, and please correct me if I've missed a recent DGCA change — I'd rather fix it than spread wrong info.
 
@@ -158,19 +158,19 @@ Site (only if useful / allowed): https://vaseem241.github.io/flyclaim-india/
 
 ### Reddit Draft 2 — for r/india: Credit shell / OTA refund trap
 
-**Suggested title:** PSA: Airlines/OTAs can't force a credit shell on you — refund timelines most passengers don't know
+**Suggested title:** PSA: Airlines/OTAs shouldn't force a credit shell on you — DGCA says it's your choice — refund timelines most passengers don't know
 
 **Body:**
 
 Sharing this after seeing a lot of "they gave me a credit shell, what do I do?" posts.
 
-**Disclosure:** I run FlyClaim India, a free plain-language guide to DGCA flight rights that I'm building. No paid service pitch here — just the rules below.
+**Disclosure:** I run FlyClaim, a free plain-language guide to DGCA flight rights that I'm building. No paid service pitch here — just the rules below.
 
 - **Credit shell is the passenger's choice.** If you're entitled to a refund, you can ask for money back to the original payment method instead of a shell/voucher.
 - **Card refunds:** 7 calendar days.
 - **Booked via an OTA (travel app/site):** refund within 14 working days, and the **airline is responsible for ensuring it**. If the OTA says "airline hasn't paid us" and the airline says "talk to OTA", put both in writing and escalate.
 - Keep: PNR, ticket, cancellation proof, payment proof, and every chat/email. Timestamps help a lot.
-- Escalation ladder: airline customer care → airline nodal officer → AirSewa → consumer commission via e-Jagriti (Rs 0 filing fee for claims up to Rs 5 lakh).
+- Escalation ladder: airline customer care → airline nodal officer → AirSewa → consumer commission via e-Jagriti (₹0 court fee where amount paid is up to ₹5 lakh).
 
 This is general information, not legal advice for a specific case — fare type and reason for cancellation matter.
 
@@ -186,9 +186,9 @@ If it's helpful, the detailed checklist is here: https://vaseem241.github.io/fly
 
 This one costs people money when claim sites don't explain it clearly, so posting a clean version.
 
-**Disclosure:** I'm building FlyClaim India, a free guide to Indian + international passenger rights. Posting the full explainer here; no hard sell.
+**Disclosure:** I'm building FlyClaim, a free guide to Indian + international passenger rights. Posting the full explainer here; no hard sell.
 
-- EU261/UK261 can mean up to **EUR 600** for qualifying long delays/cancellations on long-haul routes.
+- EU261 can mean up to **EUR 600** and UK261 up to **GBP 520** for qualifying long delays/cancellations on covered long-haul routes.
 - **But direction and carrier decide coverage:**
   - **India → EU/UK on an Indian carrier: generally NOT covered** by EU261/UK261.
   - **EU/UK → India: generally covered**, including when departing the EU/UK on an Indian carrier.
@@ -229,3 +229,8 @@ Site: https://vaseem241.github.io/flyclaim-india/
 - **Week 4:** Reddit Draft 3; Reel (a) 48-hour rule ahead of March 2026; review Search Console queries and update guide headings to match real questions.
 
 **Reminder:** Posting is owner Vaseem's step. Replies only where genuinely relevant. Check subreddit rules before every Reddit post. Do not invent contacts/emails.
+
+
+## Monetisation disclosure rule (applies to every post)
+
+Any post, reply, reel or video containing an affiliate or paid link must start with "#Ad" / "Affiliate" in the caption and on-screen in video — never buried in hashtags. Never ask anyone to click ads. Never promise guaranteed compensation or refunds.

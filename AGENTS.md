@@ -1,4 +1,4 @@
-# AGENTS.md — FlyClaim India Autonomous Build Rules
+# AGENTS.md — FlyClaim Autonomous Build Rules
 
 ## Objective
 Build, validate and prepare `flyclaim-india` for zero-backend deployment on GitHub Pages

@@ -1,4 +1,4 @@
-// FlyClaim India rule engine + letter generator. XSS-safe: all user input is
+// FlyClaim rule engine + letter generator. XSS-safe: all user input is
 // escaped before insertion via innerHTML; letter text uses textContent/value.
 (function () {
   "use strict";
@@ -75,7 +75,7 @@
       } else if (input.cancelNotice === "lt24h") {
         var cap = CANCEL_CAP[input.blockTime] || 10000;
         var est = fare > 0 ? Math.min(cap, fare) : cap;
-        bannerTitle = "Strong claim: cash compensation + refund/alternate";
+        bannerTitle = "Likely eligible on the details entered: cash compensation + refund/alternate — airline must confirm facts";
         bannerValue = fare > 0 ? "Up to " + inr(est) + " plus refund/alternate"
                                : "Up to " + inr(cap) + " (or one-way basic fare + fuel, whichever is lower)";
         bullets.push("<strong>Cancellation compensation:</strong> the lower of " + inr(cap) + " or your one-way basic fare + fuel charge, because notice was under 24 hours and no force majeure applies.");
@@ -101,13 +101,13 @@
         askDemand = "written confirmation of the denied-boarding reason and the alternate booking";
       } else if (input.altFlightWait === "within24h") {
         var est24 = fare > 0 ? Math.min(10000, fare * 2) : 10000;
-        bannerTitle = "Eligible: 200% denied-boarding compensation";
+        bannerTitle = "Possible 200% denied-boarding compensation (cap Rs.10,000) — airline must confirm facts";
         bannerValue = "Up to " + inr(est24) + " (cap Rs.10,000) plus alternate flight";
         bullets.push("Involuntary denied boarding with an alternate within 24 hours: <strong>200% of one-way basic fare + fuel, capped at Rs.10,000</strong>.");
         askDemand = "denied-boarding compensation of " + inr(est24) + " plus the alternate flight";
       } else {
         var estAfter = fare > 0 ? Math.min(20000, fare * 4) : 20000;
-        bannerTitle = "High claim: 400% denied-boarding compensation";
+        bannerTitle = "Possible 400% denied-boarding compensation (cap Rs.20,000) — airline must confirm facts";
         bannerValue = "Up to " + inr(estAfter) + " (cap Rs.20,000)";
         bullets.push("Alternate flight after 24 hours, or you declined it: <strong>400% of one-way basic fare + fuel, capped at Rs.20,000</strong>, plus a full refund if you declined.");
         askDemand = "denied-boarding compensation of " + inr(estAfter) + " plus a full ticket refund";
@@ -189,7 +189,7 @@
         "I formally escalate this grievance to the nodal officer under DGCA provisions.";
     } else if (stage === "l3") {
       to = a.name + " appellate authority" + (a.appellateEmail ? " <" + a.appellateEmail + ">" : "") + " (confirm current officer on: " + a.portal + ")";
-      subject = "APPELLATE AUTHORITY APPEAL: DGCA CAR non-compliance | Case " + caseRef + " | PNR " + pnr;
+      subject = "APPELLATE APPEAL: unresolved DGCA grievance | Case " + caseRef + " | PNR " + pnr;
       intro = "Despite prior correspondence with customer support and the nodal officer (Case ID: " +
         caseRef + "), my grievance regarding flight " + flt + " (" + rt + ", " + dt + ", PNR: " + pnr +
         ") remains unresolved. Please treat this as my formal appeal before AirSewa and e-Jagriti escalation.";
@@ -205,8 +205,8 @@
       "\n- Applicable regulation: " + res.legalClause + "\n\n" +
       "Relief requested:\nUnder the above DGCA Civil Aviation Requirements, I formally request " +
       res.askDemand + ".\n\n" +
-      "Please confirm receipt with a case ID and resolve this within 7 calendar days " +
-      "(sharing the ARN/transaction reference if refunded). Failing resolution, I will escalate " +
+      "Please acknowledge with a case ID and resolve at the earliest; where DGCA prescribes a " +
+      "refund timeline, please meet it and share the ARN/transaction reference. Failing resolution, I will escalate " +
       "to AirSewa (airsewa.gov.in), DGCA (feedback-dgca@gov.in), the National Consumer Helpline " +
       "(1915) and e-Jagriti (e-jagriti.gov.in).\n\n" +
       "Attachments: e-ticket, boarding pass, delay/cancellation notice, receipts (if applicable).\n\n" +
@@ -312,6 +312,7 @@
     };
     var res = computeRights(input);
     lastResult = { input: input, res: res };
+    if (window.flyclaimTrack) { window.flyclaimTrack("checker_submit", { issue_type: input.issueType, airline: input.airline, route_type: input.flightType }); }
 
     $("emptyState").classList.add("hidden");
     $("resultContent").classList.remove("hidden");
@@ -321,6 +322,7 @@
     $("statusValue").textContent = res.bannerValue;
     $("entitlementDetails").innerHTML =
       "<ul>" + res.bullets.map(function (b) { return "<li>" + b + "</li>"; }).join("") + "</ul>" +
+      "<p class='fine-print'>Based only on the details you entered. The airline may dispute cause, notice or fare breakup; keep evidence.</p>" +
       "<p class='fine-print'>Rule reference: " + esc(res.legalClause) + "</p>";
     $("icsWrap").classList.toggle("hidden", !res.deadline);
     $("euBox").classList.toggle("hidden", !res.showEu);
@@ -358,16 +360,18 @@
         String(x.getUTCHours()).padStart(2, "0") + String(x.getUTCMinutes()).padStart(2, "0") + "00Z";
     }
     var end = new Date(d.getTime() + 60 * 60 * 1000);
-    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FlyClaim India//Refund Deadline//EN",
+    var ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//FlyClaim//Refund Deadline//EN",
       "BEGIN:VEVENT", "UID:" + Date.now() + "@flyclaim-india",
       "DTSTAMP:" + stamp(new Date()), "DTSTART:" + stamp(d), "DTEND:" + stamp(end),
-      "SUMMARY:FlyClaim India — " + lastResult.res.deadlineLabel,
+      "SUMMARY:FlyClaim — " + lastResult.res.deadlineLabel,
       "DESCRIPTION:DGCA refund deadline reached. If unpaid, escalate: nodal officer, appellate authority, AirSewa (airsewa.gov.in), e-Jagriti (e-jagriti.gov.in).",
       "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    if (window.flyclaimTrack) { window.flyclaimTrack("deadline_ics_download"); }
     download("flyclaim-refund-deadline.ics", ics, "text/calendar;charset=utf-8");
   });
 
   $("copyEmailBtn").addEventListener("click", function () {
+    if (window.flyclaimTrack) { window.flyclaimTrack("letter_copy", { stage: currentStage }); }
     var text = $("emailBody").value;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () {
@@ -377,9 +381,10 @@
     } else { $("emailBody").select(); document.execCommand("copy"); }
   });
   $("downloadLetterBtn").addEventListener("click", function () {
+    if (window.flyclaimTrack) { window.flyclaimTrack("letter_download", { stage: currentStage }); }
     download("flyclaim-letter.txt", $("emailBody").value);
   });
-  $("printLetterBtn").addEventListener("click", function () { window.print(); });
+  $("printLetterBtn").addEventListener("click", function () { if (window.flyclaimTrack) { window.flyclaimTrack("letter_print", { stage: currentStage }); } window.print(); });
 
   $("unlockBtn").addEventListener("click", function () {
     var code = $("unlockCode").value.trim().toUpperCase();

@@ -1,4 +1,4 @@
-# FlyClaim India
+# FlyClaim
 
 Independent, free self-help utility for Indian air passengers: DGCA delay / cancellation /
 denied-boarding / refund checker, escalation-letter generator, refund-deadline calendar

@@ -1,4 +1,4 @@
-// FlyClaim India — verified rule citations, escalation links and site config.
+// FlyClaim — verified rule citations, escalation links and site config.
 // Contacts policy: nodal/appellate emails below were verified on official airline
 // grievance pages on 25 Dec 2026 (see SOURCES.md). Officer names are not printed;
 // re-verify emails on the official page before relying on them.
@@ -6,7 +6,7 @@
   "use strict";
   var DATA = {
     config: {
-      siteName: "FlyClaim India",
+      siteName: "FlyClaim",
       baseUrl: "https://vaseem241.github.io/flyclaim-india",
       // OWNER SETUP REQUIRED: replace these placeholders after creating the accounts.
       // While a value contains "YOUR_", app.js hides that monetisation button/link.

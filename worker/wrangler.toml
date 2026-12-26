@@ -1,4 +1,4 @@
-# FlyClaim India unlock Worker. Owner setup:
+# FlyClaim unlock Worker. Owner setup:
 #   wrangler kv namespace create UNLOCK_CODES   -> paste the id below
 #   wrangler secret put RAZORPAY_WEBHOOK_SECRET
 #   wrangler secret put ADMIN_TOKEN

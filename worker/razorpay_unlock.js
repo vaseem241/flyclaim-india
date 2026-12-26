@@ -1,4 +1,4 @@
-// FlyClaim India — Razorpay webhook -> single-use unlock codes (Cloudflare Worker).
+// FlyClaim — Razorpay webhook -> single-use unlock codes (Cloudflare Worker).
 //
 // Setup (owner only, see README.md):
 //   1. Create a KV namespace and bind it as UNLOCK_CODES (see wrangler.toml).

@@ -34,6 +34,8 @@ def page_html(entry, related):
     steps = "\n".join(f"<li>{esc(s)}</li>" for s in entry["steps"])
     faqs = "\n".join(
         f"<h3>{esc(f['q'])}</h3>\n<p>{esc(f['a'])}</p>" for f in entry["faqs"])
+    from urllib.parse import quote as _q
+    share_text = _q(entry["title"] + " — check your DGCA rights free: " + canonical)
     caveat = f'<div class="caveat"><strong>Important:</strong> {esc(EU_CAVEAT)}</div>' if entry["is_eu_uk"] else ""
     related_links = "\n".join(
         f'<li><a href="{esc(r["slug"])}.html">{esc(r["title"])}</a></li>' for r in related)
@@ -46,11 +48,12 @@ def page_html(entry, related):
 <meta name="description" content="{esc(entry['meta_desc'])}" />
 <link rel="canonical" href="{esc(canonical)}" />
 <link rel="stylesheet" href="../styles.css" />
+<script defer src="../analytics.js"></script>
 <script type="application/ld+json">{json.dumps(faq_ld, ensure_ascii=False)}</script>
 </head>
 <body>
 <main class="container"><article class="page">
-<p><a href="../">FlyClaim India checker</a> · <span class="badge">{esc(entry['badge'])}</span></p>
+<p><a href="../">FlyClaim checker</a> · <span class="badge">{esc(entry['badge'])}</span></p>
 <h1>{esc(entry['h1'])}</h1>
 <p>{esc(entry['intro'])}</p>
 <div class="quick-answer"><strong>Quick answer:</strong> {esc(entry['quick_answer'])}</div>
@@ -59,7 +62,8 @@ def page_html(entry, related):
 <ol>
 {steps}
 </ol>
-<p><a class="btn btn-primary" href="../">Check your exact rights and generate a free letter</a></p>
+<p><a class="btn btn-primary" href="../">Check your exact rights and generate a free letter</a>
+<a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/?text={share_text}">Share on WhatsApp</a></p>
 <h2>Frequently asked questions</h2>
 {faqs}
 <h2>Related guides</h2>
@@ -67,7 +71,7 @@ def page_html(entry, related):
 {related_links}
 </ul>
 <hr class="divider" />
-<p class="fine-print">FlyClaim India is an independent self-help utility, not affiliated with DGCA,
+<p class="fine-print">FlyClaim is an independent self-help utility, not affiliated with DGCA,
 MoCA, AirSewa or any airline, and not legal advice. Rules summarised from DGCA CAR Section 3,
 Series M, Part IV (Rev. 4, effective 15 Feb 2023) and Part II (Rev. 3, effective 26 Mar 2026).
 Verify current airline officer details on official pages before sending. Official redressal:
